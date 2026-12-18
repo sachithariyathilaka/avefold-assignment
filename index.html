@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sachith Ariyathilaka — Lead Software Engineer</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('profile-theme');
+        const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f5f9;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #697386;
+      --line: #e7eaf0;
+      --accent: #6255e7;
+      --accent-strong: #5144d0;
+      --accent-soft: #f0efff;
+      --shadow: 0 24px 70px rgba(25, 35, 65, .12), 0 2px 8px rgba(25, 35, 65, .04);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #11131b;
+      --card: #1b1e29;
+      --text: #f2f3fa;
+      --muted: #a4a9ba;
+      --line: #303442;
+      --accent: #a49aff;
+      --accent-strong: #b7afff;
+      --accent-soft: #2a2742;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .36), 0 2px 8px rgba(0, 0, 0, .2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .profile-card {
+      position: relative;
+      width: min(100%, 420px);
+      overflow: hidden;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .theme-toggle:hover { background: var(--accent-soft); transform: rotate(-8deg); }
+    .theme-toggle svg { width: 19px; height: 19px; }
+    .sun-icon { display: none; }
+    [data-theme="dark"] .moon-icon { display: none; }
+    [data-theme="dark"] .sun-icon { display: block; }
+    .avatar {
+      display: grid;
+      width: 104px;
+      height: 104px;
+      margin: 10px auto 22px;
+      place-items: center;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #8e84ff, #5549d5);
+      box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(98, 85, 231, .2);
+      color: white;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -2px;
+    }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(25px, 6vw, 30px); letter-spacing: -.045em; line-height: 1.2; }
+    .role { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+    .divider { height: 1px; margin: 26px 0 22px; background: var(--line); }
+    .skills-label { margin: 0 0 13px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+    .skill {
+      padding: 8px 12px;
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .website-link {
+      display: flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .website-link:hover { background: var(--accent-strong); transform: translateY(-1px); }
+    .website-link svg { width: 16px; height: 16px; }
+    :focus-visible { outline: 3px solid #f4a340; outline-offset: 4px; }
+    @media (max-width: 420px) { .profile-card { padding: 28px 22px; border-radius: 20px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+    <div class="avatar" aria-hidden="true">SA</div>
+    <p class="eyebrow">Personal profile</p>
+    <h1 id="profile-name">Sachith Ariyathilaka</h1>
+    <p class="role">Lead Software Engineer</p>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="skills-label">Core skills</p>
+    <div class="skills" aria-label="Skills">
+      <span class="skill">Node JS</span>
+      <span class="skill">React JS</span>
+      <span class="skill">AWS</span>
+    </div>
+    <a class="website-link" href="https://sachithariyathilaka.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Sachith's website (opens in a new tab)">
+      Visit My Website
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6L10 14"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+    </a>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const preference = window.matchMedia('(prefers-color-scheme: dark)');
+      const currentTheme = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
+      const updateLabel = () => {
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        toggle.setAttribute('aria-label', `Switch to ${next} mode`);
+        toggle.title = `Switch to ${next} mode`;
+      };
+      updateLabel();
+      toggle.addEventListener('click', () => {
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('profile-theme', next); } catch { /* Theme still works for this visit. */ }
+        updateLabel();
+      });
+      preference.addEventListener('change', event => {
+        try {
+          if (localStorage.getItem('profile-theme')) return;
+        } catch { /* Without storage, follow the system preference. */ }
+        root.dataset.theme = event.matches ? 'dark' : 'light';
+        updateLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
